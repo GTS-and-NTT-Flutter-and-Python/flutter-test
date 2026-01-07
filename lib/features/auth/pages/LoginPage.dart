@@ -5,10 +5,10 @@ import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:kmml/pages/Home.dart';
+import 'package:kmml/core/routes/app_routes.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:kmml/pages/ProfilePage.dart';
-import 'package:kmml/pages/Registerpage.dart';
+import 'package:kmml/core/providers/token_provider.dart';
+import 'package:provider/provider.dart';
 
 
 class Loginpage extends StatefulWidget {
@@ -27,57 +27,80 @@ class _LoginpageState extends State<Loginpage> {
   final storage = FlutterSecureStorage();
 
   @override
+  // Future<void> loginUser() async {
+  //
+  //   if(isLoading) return;
+  //
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+  //   final url = Uri.parse("https://book.kyawmgmglwin.site:5000/api/v1/admin/login");
+  //
+  //   try {
+  //     final response = await http.post(
+  //         url,
+  //       headers: {
+  //         "Content-Type": "application/x-www-form-urlencoded",
+  //       },
+  //       body:{
+  //         "email" : emailController.text,
+  //         "password" : passwordController.text,
+  //       },
+  //     );
+  //     final responseData = jsonDecode(response.body);
+  //     print("Data : $responseData");
+  //     if(responseData['code'] == 200) {
+  //
+  //       final accessToken = responseData['data']['token'];
+  //       await storage.write(key: 'access_token', value: accessToken);
+  //
+  //
+  //       showToast("login success", success: true);
+  //
+  //       Navigator.pushReplacementNamed(
+  //         context,
+  //        AppRoutes.home
+  //       );
+  //
+  //     }else {
+  //
+  //       showToast("login error", success: false);
+  //     }
+  //   }catch (e) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(content: Text("Error: $e")),
+  //     );
+  //   } finally {
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   }
+  // }
 
   Future<void> loginUser() async {
-
     if(isLoading) return;
 
     setState(() {
       isLoading = true;
     });
-    final url = Uri.parse("https://book.kyawmgmglwin.site:5000/api/v1/admin/login");
 
-    try {
-      final response = await http.post(
-          url,
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body:{
-          "email" : emailController.text,
-          "password" : passwordController.text,
-        },
-      );
-      final responseData = jsonDecode(response.body);
-      print("Data : $responseData");
-      if(responseData['code'] == 200) {
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
 
-        final accessToken = responseData['data']['token'];
-        await storage.write(key: 'access_token', value: accessToken);
+      final success = await authProvider.login(emailController.text, passwordController.text);
 
-
+      if(success) {
         showToast("login success", success: true);
-
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => HomePage()),
-        );
+        Navigator.pushReplacementNamed(context,  AppRoutes.home);
 
       }else {
-
         showToast("login error", success: false);
+
       }
-    }catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error: $e")),
-      );
-    } finally {
+
       setState(() {
         isLoading = false;
       });
-    }
   }
-
 
   void showToast(String message, {bool success = true}) {
     Fluttertoast.showToast(
@@ -174,7 +197,7 @@ class _LoginpageState extends State<Loginpage> {
                         FadeInLeft(
                           child: TextButton(
                               onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => Registerpage()));
+                                Navigator.pushNamed(context, AppRoutes.register);
                               }, child: Text("Sing Up",
                           style: TextStyle(
                             color: Colors.blue, fontSize: 20,

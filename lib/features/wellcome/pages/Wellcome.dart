@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kmml/pages/Home.dart';
-import 'package:kmml/pages/LoginPage.dart';
+import 'package:kmml/core/routes/app_routes.dart';
 
 class Wellcome extends StatefulWidget {
   const Wellcome({super.key});
@@ -55,7 +54,8 @@ class _WellcomeState extends State<Wellcome> {
                            ),
                            onPressed: () {
                              
-                             Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Loginpage()));
+                             Navigator.pushReplacementNamed(context,
+                                 AppRoutes.login);
                            } , child: Text("Start",
                          style: TextStyle(
                            color: Colors.white,

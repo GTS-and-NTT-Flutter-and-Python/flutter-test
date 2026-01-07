@@ -1,9 +1,9 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:kmml/pages/LoginPage.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:kmml/core/routes/app_routes.dart';
 class Registerpage extends StatefulWidget {
   const Registerpage({super.key});
 
@@ -46,7 +46,8 @@ class _RegisterpageState extends State<Registerpage> {
       final responseData = jsonDecode(response.body);
       if (responseData['code'] == 200) {
         showToast("Account registered", success: true);
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Loginpage()));
+        Navigator.pushReplacementNamed(context,
+            AppRoutes.login);
       } else {
         showToast("Register Error", success: false);
       }
@@ -214,7 +215,8 @@ class _RegisterpageState extends State<Registerpage> {
                             FadeInLeft(
                               child: TextButton(
                                   onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => Loginpage()));
+                                    Navigator.pushNamed(context,
+                                        AppRoutes.login);
                                   }, child: Text("Login",
                                 style: TextStyle(
                                   decoration: TextDecoration.underline,

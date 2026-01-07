@@ -1,7 +1,9 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:kmml/pages/Wellcome.dart';
+import 'package:kmml/core/providers/token_provider.dart';
+
+import 'package:kmml/core/routes/app_routes.dart';import 'package:provider/provider.dart';
 
 class Fleshpage extends StatefulWidget {
   const Fleshpage({super.key});
@@ -12,6 +14,25 @@ class Fleshpage extends StatefulWidget {
 
 class _FleshpageState extends State<Fleshpage> {
   @override
+
+  void  initState() {
+    super.initState();
+    _checkAuth();
+  }
+
+  Future<void> _checkAuth() async {
+    final authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
+
+    final isLoggedIn = await authProvider.tryAutoLogin();
+
+    if(isLoggedIn) {
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    } else {
+      Navigator.pushReplacementNamed(context, AppRoutes.login);
+    }
+  }
+
   double space = 40.0;
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,7 +103,7 @@ class _FleshpageState extends State<Fleshpage> {
 
   _getDownloadButton() {
     return ElevatedButton.icon(onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => Wellcome()));
+      Navigator.pushNamed(context, AppRoutes.wellcome);
     } ,
         style: ElevatedButton.styleFrom(
           elevation: 3,

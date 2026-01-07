@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:kmml/core/providers/token_provider.dart';
+import 'package:provider/provider.dart';
 
 class Orderdetailpage extends StatefulWidget {
   final dynamic orderId;
@@ -13,7 +14,6 @@ class Orderdetailpage extends StatefulWidget {
 }
 
 class _OrderdetailpageState extends State<Orderdetailpage> {
-  FlutterSecureStorage storage = FlutterSecureStorage();
   Map<String, dynamic> orderDetail = {};
   List<dynamic>orderItems  = [];
   bool isLoading = true;
@@ -26,7 +26,9 @@ class _OrderdetailpageState extends State<Orderdetailpage> {
 
 
   Future<void> getOrderDetail() async {
-    String? token = await storage.read(key: 'access_token');
+    String? token = context.read<AuthProvider>().token;
+    print("Token $token");
+    print("Token ${widget.orderId}");
 
     try{
       final url = Uri.parse("https://book.kyawmgmglwin.site:5000/api/v1/orderList/orders/${widget.orderId}");

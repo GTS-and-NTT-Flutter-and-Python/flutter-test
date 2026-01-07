@@ -1,0 +1,1 @@
+export 'package:kmml/features/profile/pages/ProfilePage.dart';

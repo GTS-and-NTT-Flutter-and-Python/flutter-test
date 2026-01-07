@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:kmml/core/providers/token_provider.dart';
+import 'package:kmml/core/routes/app_routes.dart';
 import 'dart:convert';
-import 'package:kmml/pages/OrderDetailPage.dart';
+
+import 'package:provider/provider.dart';
 
 class Orderpage extends StatefulWidget {
   const Orderpage({super.key});
@@ -12,12 +14,11 @@ class Orderpage extends StatefulWidget {
 }
 
 class _OrderpageState extends State<Orderpage> {
-  final FlutterSecureStorage storage = FlutterSecureStorage();
   List<dynamic> orderList = [];
   bool isLoading = true;
 
   Future<void> getOrder() async {
-    String? token = await storage.read(key: 'access_token');
+    String? token = context.read<AuthProvider>().token;
 
     final url = Uri.parse("https://book.kyawmgmglwin.site:5000/api/v1/orderList/orders");
 
@@ -108,9 +109,10 @@ class _OrderpageState extends State<Orderpage> {
                   IconButton(
                     icon: Icon(Icons.remove_red_eye),
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => Orderdetailpage(orderId: order['id'],) ));
-                      print("Order ID: ${order['id']}");
-                      // go to order detail page
+                      Navigator.pushNamed(context,
+                        AppRoutes.orderDetail,
+                        arguments: order['id'],
+                          );
                     },
                   ),
                 ),
